@@ -1,0 +1,13 @@
+{
+  "site": "new-0846B-4-bend",
+  "registration": "88e33fd08663991a551353fb426722095f2753c883e7d010f1f9cd742d7af903",
+  "patch_sha256": "002367a13ed20dee0238c6df705441d669a4e3a20986cd422e8b49397816fd14",
+  "fit_sha256": "4048499c842068a08fb3cd9046e8e26eec92c2b462e8a70b08f3655def325ec7",
+  "unchanged_lines": 47,
+  "original47_sha256": "f4336d1dcd3ca3526251df267b18df4ce36d0830df034ec57673c1348072966b",
+  "final48_sha256": "4b547f67b36bf87ae5ab1fb390af696c7187af7ab9cd4394aa759c7c044760f9",
+  "diagnostic_status": {
+    "low_contrast": "unknown",
+    "dark_gap": "unknown"
+  }
+}

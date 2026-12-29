@@ -1,0 +1,10 @@
+.venv/
+.cache/
+cache/
+__pycache__/
+*.py[cod]
+*.tifxyz/
+!seed.tifxyz/
+sections/
+marked.png
+.DS_Store

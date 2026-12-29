@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Trace outwards in one tifxyz grid direction."""
+
+import os, sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+os.environ.setdefault(
+    "NUMBA_CACHE_DIR", str(Path(__file__).resolve().parent / ".cache" / "numba")
+)
+from edge_extender.widen import main
+
+try:
+    sys.exit(main())
+except (ValueError, RuntimeError, FileNotFoundError) as e:
+    sys.exit(f"extend: {e}")

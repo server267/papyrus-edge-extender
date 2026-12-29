@@ -1,0 +1,11 @@
+The tool's code is MIT licensed. See LICENSE.
+
+seed.tifxyz/ and examples/ contain derivatives of Vesuvius Challenge data
+under CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/
+The seed is a rotated crop. The images show CT sampling, contrast changes,
+extensions, cuts and annotations. The dataset citation is in README.md.
+See docs/results.md for the reference mesh sources and limits on their reuse.
+The two external reference meshes are not distributed here.
+
+The external RectoLocalScrollSolvers evaluator is credited in docs/results.md.
+Its MIT licence is reproduced in SCORER-LICENSE. Its code is not bundled.

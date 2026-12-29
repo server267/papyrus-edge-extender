@@ -1,0 +1,30 @@
+# Second registration · 22 December 2026
+
+Run from the project root on Linux with Python 3.12 and the first study's environment.
+
+```sh
+bash next/run.sh 48 proof2
+```
+
+Everything required is under next. The existing scientific Python stack includes NumPy, SciPy, Numba, requests, tifffile and OpenCV. The script reuses a sibling holdout/extra and holdout/cache when available. It installs missing Pillow, numcodecs and CPU torch under the output directory. TRACER_PREVIOUS may specify an absolute path to the original output instead. Use an empty output or resume by repeating the command. Two fits maximum on the server, one at two threads. Allow tens of GB for decoded chunks. The old and new predictions are recomputed. Only downloaded scan chunks and software can be reused across studies.
+
+**Send back proof2/return.tar.gz.** It contains the two result sets, each with results.jsonl, summary.json, protocol.json, diagnostics.json and DIAGNOSIS.md, plus the new figures. Keep the heavy case folders locally. The script writes per-case results atomically and rebuilds the JSON lines in registered order. A failure is visible, exits nonzero and is retried on resume. A numerical solver failure counts as an empty result. A transport or scoring failure must be resolved. Do not select successful subsets.
+
+## Before scoring
+
+The SHA-256 manifest covers scripts, inputs, scorer, frozen predictor, old results and this protocol. The output protocol records its digest. No fresh score was consulted in choosing any model, stop or site. Previous 40 cases plus development pilots only were available for model choice. Test sites exercise geometry, with no assertion that every hidden cell contains readable text. Published predictions or published surfaces could share training or tracing history. This is a site holdout.
+
+* 48 strips, 8 per scan on PHerc0139, 0306B, 0358, 0841, 0846B and 1447. New scrolls are 0358 X5c and 0846B. Neither 0211 nor 0343 appears. Use the fixed cases.json and packaged controls. The original source URLs and pinned new mesh revisions are in catalog.py.
+* select_cases.py uses four rotations and a 6-row collar. PHerc0358 has native pitch 4, so take every fifth control after requiring intact 5 by 5 neighbourhoods. Reject torn or collapsed quads. For each requested size (2, .75, .30, .10 cm²), select maximum seed-interior normal variation then a uniform pseudorandom candidate under the fixed chart and aspect order. Seed 20261227 plus the hexadecimal scroll number. Fallback sizes are fixed in the selector. Realised nominal tiers 2/.75/.5/.3/.25/.1 have 6/5/7/8/3/19 sites.
+* Remove every node within 70 L0 voxels of an earlier seed or target on that scan, across all meshes. Run python3 next/separation.py from the tracer folder to check both generations, without fitting. Minimum distances are 71.24 voxels to the previous set and 73.55 among new sites. The previous registration and all prior figures are excluded from model scoring on new cases.
+* The fitting subprocess opens only the seed and public volume arrays. The scorer loads the hidden grid after fit.npz exists and checks its digest. Diagnostic crops and figures cannot influence that fit. No GrowPatch run is included.
+
+## Endpoints
+
+1. Compare joint against v1 at full depth on the official score, also against thin plate and plate plus m7. Report mean paired difference in points, wins/ties/losses, 10,000 resamples of whole scrolls with replacement (seed 20261222), per-scroll differences and five worst deltas. Only six clusters, so the interval is descriptive. All methods use identical masks. The separate development/ replay compares the original CT-only scores with the first study. A mismatch is recorded even if only p50 or p90 changes.
+2. Report stopped output (ours) at **3.5** regardless of fresh results. Also give the entire frozen threshold curve, the full-depth version (joint), and the stopped method's full-mask scores including all misses. Stop along each column on excessive cumulative disagreement, bend, stretch or distance, then remove isolated nodes. No post-test choice of threshold. Legacy review is dropped as a safety claim.
+3. The original RectoLocalScrollSolvers evaluator at 54435f432b755469c4214105037507f667dd18f9 runs on CPU. score_surface computes forward errors in batches of 256. max_points limits only an unused auxiliary reverse sample. summary uses spacing 13, with sensitivity at 10 and 16. Lateral distance at most 3 defines coverage. Uncovered nodes and absolute normal errors at least 6.5 are wrong. Scan-specific true spacing is unknown.
+4. Supplementary area estimates use the two triangles of each reference quad, divided between its two outward corners. Purity is the share of covered area correct. Correct area per click averages all attempts. A separate reverse call examines every added vertex against the public surface, including those outside the hidden footprint. Near means Euclidean distance under 6.5 voxels. Output near area sums complete added quads with four near corners, including trusted edge vertices. Longest near depth requires two adjacent continuous columns and uses the shorter path. Neither measure establishes layer identity between controls or line legibility.
+5. The first loss per column starts two consecutive wrong nodes. Measure arc on the public grid from the last trusted row. At each eligible position before or at the first event, compare turns over 15 degrees, m7 maximum under .16 within 4 voxels, and CT trough ratios above .65 or below .35. Trough is the minimum over normal offsets ±2 through ±9 divided by the peak in ±9 after Gaussian smoothing with sigma .8. These are associations. The last row cannot start a two-row event. Events store XYZ and feature flags. Figures show every fourth-tier random strip and the worst joint versus v1 loss, with the same XY slice and contrast across methods.
+
+This internal evaluator includes third-party sources and data. Its official scorer retains its upstream licence. Only the separate release directory is the volunteer tool.
